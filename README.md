@@ -1,4 +1,6 @@
-# Course Doubt Solver (backend)
+# Rag-doubt-solver
+
+Course Doubt Solver (backend)
 
     docker compose up -d
     python -m venv .venv && source .venv/bin/activate
