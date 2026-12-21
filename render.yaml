@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: rag-doubt-solver-api-laksh2405
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: google_genai:gemini-3.8-flash
+      - key: MIN_SCORE
+        value: "0.0"
+
+  - type: web
+    name: rag-doubt-solver-ui-laksh2405
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-ui.txt
+    startCommand: streamlit run ui.py --server.address 0.0.0.0 --server.port $PORT
+    envVars:
+      - key: API_URL
+        value: http://localhost:8000
