@@ -1,0 +1,2 @@
+{"course_id": "sql101", "lesson": "Lesson 3: Joins",
+ "text": "An INNER JOIN returns only the rows that have a match in both tables.\n\nA LEFT JOIN returns every row from the left table. Where there is no match, the right table's columns are NULL."}

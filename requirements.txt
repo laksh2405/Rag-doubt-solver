@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+psycopg[binary]
+pgvector
+fastembed
+langgraph
+langchain
+langchain-google-genai
+streamlit
+requests
+pypdf
+python-docx
+python-multipart
+python-dotenv
